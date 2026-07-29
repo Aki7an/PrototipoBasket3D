@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://0i0xtxm5bifb"]
+
+[ext_resource type="Script" uid="uid://ccqsqexgbm34" path="res://Scenes/test_court.gd" id="1_test_court"]
+[ext_resource type="ArrayMesh" uid="uid://dfjdksdcpmt24" path="res://3D Objects/Canasta/basketball_hoop.obj" id="2_hoop_mesh"]
+[ext_resource type="Texture2D" uid="uid://cf5qiok8edveq" path="res://3D Objects/Canasta/basketball_hoop_diffuse_noAO.jpg" id="3_hoop_texture"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ihfes"]
+albedo_color = Color(0.2, 0.6, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b5p6g"]
+albedo_color = Color(0.2, 0.6, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4etan"]
+material = SubResource("StandardMaterial3D_b5p6g")
+size = Vector3(15, 0.2, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yfr4l"]
+size = Vector3(15, 0.2, 14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hoop"]
+albedo_texture = ExtResource("3_hoop_texture")
+
+[node name="TestCourt" type="Node3D" unique_id=1071122550]
+script = ExtResource("1_test_court")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=64498225]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1217064562]
+material_override = SubResource("StandardMaterial3D_ihfes")
+mesh = SubResource("BoxMesh_4etan")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=377387555]
+shape = SubResource("BoxShape3D_yfr4l")
+
+[node name="BasketballHoop" type="MeshInstance3D" parent="." unique_id=1987654321]
+transform = Transform3D(0.0002921593, 0, 0, 0, 0.0002921593, 0, 0, 0, 0.0002921593, 0, 2.35, -7)
+material_override = SubResource("StandardMaterial3D_hoop")
+mesh = ExtResource("2_hoop_mesh")

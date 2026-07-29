@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://d3rmjw04185h"]
+
+[ext_resource type="Script" uid="uid://d0d18ny4goojx" path="res://Scenes/prototype.gd" id="1_6f7d5"]
+[ext_resource type="PackedScene" uid="uid://0i0xtxm5bifb" path="res://Scenes/test_court.tscn" id="1_7peju"]
+
+[sub_resource type="Environment" id="Environment_3scyn"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_7peju"]
+
+[sub_resource type="Compositor" id="Compositor_6f7d5"]
+
+[node name="MovementPrototype" type="Node3D" unique_id=918654012]
+script = ExtResource("1_6f7d5")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=314954883]
+environment = SubResource("Environment_3scyn")
+camera_attributes = SubResource("CameraAttributesPractical_7peju")
+compositor = SubResource("Compositor_6f7d5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1079775743]
+transform = Transform3D(1, 0, 0, 0, 0.9521047, 0.3057726, 0, -0.3057726, 0.9521047, 0, 0, 0)
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=213125666]
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=1079128216]
+transform = Transform3D(1, 0, 0, 0, 0.5565333, 0.8308254, 0, -0.8308254, 0.5565333, 0, 7.041038, -0.9739681)
+
+[node name="TestCourt" parent="." unique_id=1071122550 instance=ExtResource("1_7peju")]
+script = null
